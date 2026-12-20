@@ -26,7 +26,7 @@
 
 <!-- Install the Auth0 SPA SDK -->
 <!-- highlight-start add-sdk -->
-<script src="https://cdn.auth0.com/js/auth0-spa-js/%SDK_VERSION%/auth0-spa-js.production.js"></script>
+<script src="https://cdn.auth0.com/js/auth0-spa-js/2.18/auth0-spa-js.production.js"></script>
 <!-- highlight-end add-sdk -->
 
 <script>
@@ -38,8 +38,8 @@
     // Initialize the Auth0 SDK
     /* highlight-start init-client */
     window.client = await auth0.createAuth0Client({
-      domain: '%AUTH0_DOMAIN%',
-      clientId: '%AUTH0_CLIENT_ID%',
+      domain: 'dev-exb8yexvtqyvrrrh.jp.auth0.com',
+      clientId: 'VyOxcEJvd9HGmJuYKqQr7eylNQIwX8ib',
       authorizationParams: { redirect_uri: location.origin },
     });
     /* highlight-end init-client */

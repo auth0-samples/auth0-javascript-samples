@@ -9,15 +9,25 @@ A minimal single-page application demonstrating Auth0 login, logout, and user pr
 
 ## Setup
 
-Install dependencies and configure the app with your Auth0 credentials:
+This sample is configured for the Auth0 SPA application in `index.html`. In the Auth0 dashboard, set:
+
+- **Allowed Callback URLs:** `http://localhost:3000/`
+- **Allowed Logout URLs:** `http://localhost:3000/`
+- **Allowed Web Origins:** `http://localhost:3000`
+
+Install dependencies:
 
 ```bash
 npm install
-
-npm run auth0-config -- --domain YOUR_DOMAIN --clientId YOUR_CLIENT_ID
 ```
 
-This writes your credentials into `index.html` and saves the port to `.auth0.config.json`.
+To use a different Auth0 application, configure the sample with its domain and client ID:
+
+```bash
+npm run auth0-config -- --domain YOUR_DOMAIN --clientId YOUR_CLIENT_ID --port 3000
+```
+
+This writes the public SPA configuration into `index.html` and saves the port to `.auth0.config.json`.
 
 ## Run
 

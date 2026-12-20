@@ -12,8 +12,22 @@ try {
   // Config file doesn't exist yet, use default port
 }
 
-spawnSync("node_modules/.bin/http-server", ["-p", String(port), "-a", "localhost", "-c-1", "."], {
-  stdio: "inherit",
-  cwd: path.join(__dirname, ".."),
-  shell: true,
-});
+const result = spawnSync(
+  process.execPath,
+  [
+    path.join(__dirname, "../node_modules/http-server/bin/http-server"),
+    "-p",
+    String(port),
+    "-a",
+    "localhost",
+    "-c-1",
+    ".",
+  ],
+  {
+    stdio: "inherit",
+    cwd: path.join(__dirname, ".."),
+  },
+);
+
+if (result.error) throw result.error;
+if (result.status !== 0) process.exitCode = result.status || 1;
